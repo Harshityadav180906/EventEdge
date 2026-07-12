@@ -4,6 +4,7 @@ import { useAuth } from './context/AuthContext';
 import Navbar from './components/layout/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import StudentDashboard from './pages/dashboard/StudentDashboard';
+import MyEvents from './pages/dashboard/MyEvents';  // ← Added
 import CoordinatorDashboard from './pages/dashboard/CoordinatorDashboard';
 import AdminDashboard from './pages/dashboard/AdminDashboard';
 import ProfilePage from './pages/profile/ProfilePage';
@@ -33,6 +34,16 @@ const App = () => {
             element={
               <ProtectedRoute allowedRoles={['student', 'coordinator', 'admin']}>
                 <StudentDashboard />
+              </ProtectedRoute>
+            } 
+          />
+
+          {/* ← Added My Events route */}
+          <Route 
+            path="/my-events" 
+            element={
+              <ProtectedRoute allowedRoles={['student', 'coordinator', 'admin']}>
+                <MyEvents />
               </ProtectedRoute>
             } 
           />
