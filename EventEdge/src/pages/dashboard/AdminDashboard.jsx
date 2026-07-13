@@ -117,24 +117,37 @@ function EventForm({ onSuccess, editingEvent = null, onCancelEdit }) {
         poster_url = urlData.publicUrl;
       }
 
-      const eventData = { ...form, poster_url };
+      // Build clean event data - exclude 'id' and any metadata fields
+      const { id, created_at, updated_at, ...editableFields } = form;
+      const eventData = { ...editableFields, poster_url };
 
       if (isEditing) {
-        const { error: updateErr } = await supabase
+        const { data: updateData, error: updateErr } = await supabase
           .from('events')
           .update(eventData)
-          .eq('id', editingEvent.id);
-        if (updateErr) throw updateErr;
+          .eq('id', editingEvent.id)
+          .select();
+
+        if (updateErr) {
+          console.error('Update error:', updateErr);
+          throw new Error(updateErr.message || 'Failed to update event');
+        }
+
+        console.log('Update success:', updateData);
         onSuccess?.('Event updated successfully!');
       } else {
         const { error: insErr } = await supabase.from('events').insert([eventData]);
-        if (insErr) throw insErr;
+        if (insErr) {
+          console.error('Insert error:', insErr);
+          throw new Error(insErr.message || 'Failed to create event');
+        }
         onSuccess?.('Event published successfully!');
       }
 
       setForm(blank);
       setPoster(null);
     } catch (err) {
+      console.error('Submit error:', err);
       setError(err.message || 'Something went wrong.');
     } finally {
       setSaving(false);
