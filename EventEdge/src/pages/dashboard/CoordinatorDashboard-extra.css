@@ -1,0 +1,183 @@
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COORDINATOR DASHBOARD - EXTRA STYLES for Enhanced Event Form
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Form Tabs ──────────────────────────────────────────────────────────── */
+.form-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.form-tab {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #fff;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.form-tab:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.form-tab.active {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+}
+
+/* ─── Form Section ───────────────────────────────────────────────────────── */
+.form-section {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Dynamic List Input ─────────────────────────────────────────────────── */
+.dynamic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dynamic-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dynamic-row .field-input {
+  flex: 1;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-icon:hover {
+  background: #fee2e2;
+  border-color: #fecaca;
+}
+
+.btn-add-row {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1.5px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #6366f1;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: fit-content;
+}
+
+.btn-add-row:hover {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.05);
+}
+
+/* ─── Schedule Input ─────────────────────────────────────────────────────── */
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.schedule-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.schedule-row .field-input {
+  flex: 1;
+}
+
+/* ─── Speaker Input ──────────────────────────────────────────────────────── */
+.speaker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.speaker-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  position: relative;
+}
+
+.speaker-row .btn-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.speaker-row .field-input {
+  width: calc(100% - 50px);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .form-tabs {
+    gap: 4px;
+  }
+
+  .form-tab {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .schedule-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .schedule-row .field-input {
+    width: 100% !important;
+  }
+
+  .dynamic-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dynamic-row .btn-icon {
+    align-self: flex-end;
+  }
+}
