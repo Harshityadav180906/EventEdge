@@ -60,6 +60,7 @@ const Navbar = ({ userRole, onLogout }) => {
 
   return (
     <>
+      {/* ═══ TOP NAVIGATION BAR (Fixed) ═══ */}
       <nav className="navbar">
         <div className="navbar-content">
           <div className="navbar-left">
@@ -137,6 +138,7 @@ const Navbar = ({ userRole, onLogout }) => {
         </div>
       </nav>
 
+      {/* ═══ SIDEBAR NAVIGATION ═══ */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
           <span className="sidebar-logo">🎓 EventEdge</span>
@@ -168,21 +170,24 @@ const Navbar = ({ userRole, onLogout }) => {
 
       {sidebarOpen && <div className="sidebar-overlay" onClick={closeSidebar}></div>}
 
+      {/* ═══ PAGE HEADER (NOT fixed - scrolls with content) ═══ */}
       <div className="page-header">
-        <div className="breadcrumbs">
-          {breadcrumbs.map((crumb, index) => (
-            <span key={crumb.to} className="breadcrumb-item">
-              {index > 0 && <span className="breadcrumb-separator">›</span>}
-              {index === breadcrumbs.length - 1 ? (
-                <span className="breadcrumb-current">{crumb.label}</span>
-              ) : (
-                <Link to={crumb.to} className="breadcrumb-link">{crumb.label}</Link>
-              )}
-            </span>
-          ))}
+        <div className="page-header-inner">
+          <div className="breadcrumbs">
+            {breadcrumbs.map((crumb, index) => (
+              <span key={crumb.to} className="breadcrumb-item">
+                {index > 0 && <span className="breadcrumb-separator">›</span>}
+                {index === breadcrumbs.length - 1 ? (
+                  <span className="breadcrumb-current">{crumb.label}</span>
+                ) : (
+                  <Link to={crumb.to} className="breadcrumb-link">{crumb.label}</Link>
+                )}
+              </span>
+            ))}
+          </div>
+          <h1 className="page-title">{currentPageTitle}</h1>
+          <p className="page-subtitle">{pageSubtitles[location.pathname] || ''}</p>
         </div>
-        <h1 className="page-title">{currentPageTitle}</h1>
-        <p className="page-subtitle">{pageSubtitles[location.pathname] || ''}</p>
       </div>
     </>
   );

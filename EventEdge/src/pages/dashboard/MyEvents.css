@@ -1,14 +1,11 @@
-/* ============================================
-   MY EVENTS PAGE
-   ============================================ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   MY EVENTS PAGE - Fixed for Non-Fixed Page Header
+   ═══════════════════════════════════════════════════════════════════════════ */
 
-.main-content {
-  padding-top: 140px;
-  padding-left: 24px;
-  padding-right: 24px;
-  padding-bottom: 40px;
+.my-events-container {
   max-width: 1400px;
   margin: 0 auto;
+  padding: 24px 24px 40px;
   min-height: 100vh;
 }
 
@@ -193,15 +190,13 @@
   font-weight: 500;
 }
 
-/* ============================================
+/* ═══════════════════════════════════════════════════════════════════════════
    RESPONSIVE
-   ============================================ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 @media (max-width: 768px) {
-  .main-content {
-    padding-top: 120px;
-    padding-left: 16px;
-    padding-right: 16px;
+  .my-events-container {
+    padding: 16px 16px 24px;
   }
 
   .my-event-card {

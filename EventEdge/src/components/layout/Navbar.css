@@ -1,7 +1,8 @@
-/* ============================================
-   NAVBAR - Top Navigation Bar
-   ============================================ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   NAVBAR + PAGE HEADER - Fixed Alignment
+   ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ─── Top Navigation Bar (Fixed) ─────────────────────────────────────────── */
 .navbar {
   position: fixed;
   top: 0;
@@ -23,7 +24,7 @@
   height: 100%;
 }
 
-/* Left section: Sidebar toggle + Logo */
+/* Left: Sidebar toggle + Logo */
 .navbar-left {
   display: flex;
   align-items: center;
@@ -90,6 +91,7 @@
   border: none;
   background: none;
   cursor: pointer;
+  font-family: inherit;
 }
 
 .desktop-nav a:hover,
@@ -202,6 +204,7 @@
   width: 100%;
   text-align: left;
   cursor: pointer;
+  font-family: inherit;
 }
 
 .mobile-nav-links a:hover,
@@ -225,9 +228,9 @@
   color: #f87171 !important;
 }
 
-/* ============================================
-   SIDEBAR
-   ============================================ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   SIDEBAR NAVIGATION
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .sidebar {
   position: fixed;
@@ -305,6 +308,7 @@
   cursor: pointer;
   text-align: left;
   width: 100%;
+  font-family: inherit;
 }
 
 .sidebar-link:hover {
@@ -356,21 +360,26 @@
   to { opacity: 1; }
 }
 
-/* ============================================
+/* ═══════════════════════════════════════════════════════════════════════════
    PAGE HEADER - Breadcrumbs & Title
-   ============================================ */
+   Sits below the navbar in normal document flow.
+   NOTE: .navbar is position:fixed, so it's removed from normal flow.
+   .page-header renders right after it in the DOM, so WITHOUT an explicit
+   top offset here it renders at y:0 and gets hidden behind the fixed navbar.
+   margin-top below fixes that — this is the actual alignment bug fix.
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .page-header {
-  position: fixed;
-  top: 64px;
-  left: 0;
-  right: 0;
-  z-index: 900;
   background: linear-gradient(180deg, #f8f9fc 0%, #f0f2f8 100%);
   border-bottom: 1px solid #e2e8f0;
-  padding: 20px 24px 16px;
+  padding: 0; /* padding is on inner */
+  margin-top: 64px; /* clears the fixed navbar (navbar height) */
+}
+
+.page-header-inner {
   max-width: 1400px;
   margin: 0 auto;
+  padding: 20px 24px 16px;
 }
 
 /* Breadcrumbs */
@@ -419,6 +428,7 @@
   color: #1e293b;
   margin: 0;
   letter-spacing: -0.5px;
+  line-height: 1.2;
 }
 
 .page-subtitle {
@@ -426,11 +436,26 @@
   color: #64748b;
   margin: 4px 0 0;
   font-weight: 400;
+  line-height: 1.4;
 }
 
-/* ============================================
+/* ═══════════════════════════════════════════════════════════════════════════
+   GLOBAL CONTENT SPACER
+   Use this class ONLY on the wrapper around your routed page content
+   (i.e. a sibling of <Navbar/>, NOT a parent that also wraps <Navbar/>
+   itself). Since .page-header now handles its own offset via margin-top,
+   this spacer no longer needs to (and must not) account for the navbar
+   height again — it just needs to sit below the page-header, which is
+   already in normal flow, so no extra padding-top is required here.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.page-content {
+  padding-top: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    RESPONSIVE DESIGN
-   ============================================ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 @media (max-width: 1024px) {
   .sidebar-toggle {
@@ -477,7 +502,10 @@
   }
 
   .page-header {
-    top: 56px;
+    margin-top: 56px; /* navbar shrinks to 56px on mobile */
+  }
+
+  .page-header-inner {
     padding: 14px 16px 12px;
   }
 
@@ -492,6 +520,10 @@
   .breadcrumbs {
     font-size: 12px;
   }
+
+  .sidebar {
+    width: 260px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -504,9 +536,9 @@
   }
 }
 
-/* ============================================
+/* ═══════════════════════════════════════════════════════════════════════════
    SCROLLBAR STYLING
-   ============================================ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .sidebar::-webkit-scrollbar {
   width: 4px;
@@ -525,9 +557,9 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* ============================================
+/* ═══════════════════════════════════════════════════════════════════════════
    FOCUS STYLES (Accessibility)
-   ============================================ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .sidebar-toggle:focus-visible,
 .hamburger:focus-visible,
@@ -538,25 +570,4 @@
 .logout-btn:focus-visible {
   outline: 2px solid #6366f1;
   outline-offset: 2px;
-}
-
-/* ============================================
-   CONTENT SPACING (for pages using Navbar)
-   ============================================ */
-
-/* Add this class to your main content wrapper */
-.main-content {
-  padding-top: 140px; /* 64px navbar + ~76px page-header */
-  padding-left: 24px;
-  padding-right: 24px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-@media (max-width: 768px) {
-  .main-content {
-    padding-top: 120px; /* 56px navbar + ~64px page-header */
-    padding-left: 16px;
-    padding-right: 16px;
-  }
 }

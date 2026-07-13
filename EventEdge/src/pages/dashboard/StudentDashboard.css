@@ -1,21 +1,15 @@
-/* ============================================
-   STUDENT DASHBOARD - Main Layout
-   ============================================ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   STUDENT DASHBOARD - Fixed for Non-Fixed Page Header
+   ═══════════════════════════════════════════════════════════════════════════ */
 
-.main-content {
-  padding-top: 140px; /* 64px navbar + ~76px page-header */
-  padding-left: 24px;
-  padding-right: 24px;
-  padding-bottom: 40px;
+.student-dashboard {
   max-width: 1400px;
   margin: 0 auto;
+  padding: 24px 24px 40px;
   min-height: 100vh;
 }
 
-/* ============================================
-   LOADING STATE
-   ============================================ */
-
+/* ═══ Loading State ════════════════════════════════════════════════════════ */
 .loading-state {
   display: flex;
   flex-direction: column;
@@ -39,10 +33,7 @@
   to { transform: rotate(360deg); }
 }
 
-/* ============================================
-   DASHBOARD STATS
-   ============================================ */
-
+/* ═══ Dashboard Stats ══════════════════════════════════════════════════════ */
 .dashboard-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -97,20 +88,14 @@
   font-weight: 500;
 }
 
-/* ============================================
-   EVENT LIST
-   ============================================ */
-
+/* ═══ Event List ═══════════════════════════════════════════════════════════ */
 .event-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 24px;
 }
 
-/* ============================================
-   EVENT CARD
-   ============================================ */
-
+/* ═══ Event Card ═══════════════════════════════════════════════════════════ */
 .card {
   background: #fff;
   border-radius: 20px;
@@ -127,7 +112,6 @@
   transform: translateY(-3px);
 }
 
-/* Card Poster */
 .card-poster {
   position: relative;
   width: 100%;
@@ -160,7 +144,6 @@
   box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
 }
 
-/* Card Content */
 .card-content {
   padding: 20px 24px 24px;
   display: flex;
@@ -215,7 +198,6 @@
   border-top: 1px solid #f1f5f9;
 }
 
-/* Register Button */
 .register-btn {
   width: 100%;
   display: flex;
@@ -257,10 +239,7 @@
   font-size: 16px;
 }
 
-/* ============================================
-   EMPTY STATE
-   ============================================ */
-
+/* ═══ Empty State ══════════════════════════════════════════════════════════ */
 .empty-state {
   grid-column: 1 / -1;
   display: flex;
@@ -292,10 +271,7 @@
   margin: 0;
 }
 
-/* ============================================
-   MODAL
-   ============================================ */
-
+/* ═══ Modal ════════════════════════════════════════════════════════════════ */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -513,16 +489,13 @@
   animation: spin 0.6s linear infinite;
 }
 
-/* ============================================
+/* ═══════════════════════════════════════════════════════════════════════════
    RESPONSIVE DESIGN
-   ============================================ */
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 @media (max-width: 768px) {
-  .main-content {
-    padding-top: 120px;
-    padding-left: 16px;
-    padding-right: 16px;
-    padding-bottom: 24px;
+  .student-dashboard {
+    padding: 16px 16px 24px;
   }
 
   .dashboard-stats {
@@ -586,10 +559,7 @@
   }
 }
 
-/* ============================================
-   SCROLLBAR STYLING
-   ============================================ */
-
+/* ═══ Scrollbar Styling ════════════════════════════════════════════════════ */
 .modal-content::-webkit-scrollbar {
   width: 6px;
 }
